@@ -1,0 +1,7 @@
+# Generated Cfiles
+/c/endianness/endianness
+/c/endianness/output.bin
+
+# Generated Python files
+__pycache__/
+*.pyc
