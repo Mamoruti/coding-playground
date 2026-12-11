@@ -22,23 +22,23 @@ def hash_state(state):
 # average-case membership checking.
 # store fingerprints rather than the original states.
 
-visited = set()
 
-def check_state(state):
+
+def check_state(state,visited):
     fingerprint = hash_state(state)
 
     # Identical inputs produce identical fingerprints (determinisitic_)
 
     if fingerprint in visited:
-        print('Dupicate state detected')
+        return True
     else:
         visited.add(fingerprint)
-        print("New state discovered!")
+        return False
 
 
 
 if __name__ == "__main__":
-
+    visited = set()
     
     # Each character represents a cell on a 3x3 board.
     # A dot represents an empty cell.
@@ -57,7 +57,7 @@ if __name__ == "__main__":
 
 
     for state in states:
-         check_state(state)
+        check_state(state, visited)
 
 
     print("Unique states:", len(visited))
